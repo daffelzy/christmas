@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2026 Wrapped</title>
 <link rel="stylesheet" href="late.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap">
 <style>
 html,body{height:auto;overflow-x:hidden;overflow-y:auto}
 body{display:block;perspective:none;transform-style:flat;background:#24120b;color:#f0cfae;font-family:Arial,Helvetica,sans-serif}
@@ -28,45 +29,61 @@ h1{animation:naik 2.4s ease-in-out infinite}
 .play::after{content:"";border-left:20px solid #170a05;border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:6px}
 .note{background:#f0cfae;color:#24120b;border-radius:30px;padding:14px 18px;text-align:center;font-weight:bold;line-height:1.4}
 .coklat{display:flex;justify-content:center;padding:30px 0 10px}
-svg.bungkus{width:min(100%,300px);cursor:pointer;stroke:none;touch-action:manipulation;user-select:none;-webkit-tap-highlight-color:transparent}
+svg.bungkus{overflow:visible;width:min(100%,300px);cursor:pointer;stroke:none;touch-action:manipulation;user-select:none;-webkit-tap-highlight-color:transparent}
 svg.bungkus:focus:not(:focus-visible){outline:none}
-.p{transition:opacity .25s}.p.eaten{opacity:0}
 .judul{margin:8px 0 0;text-align:center;font-size:22px;font-weight:bold;color:#f0cfae}
 @keyframes goyang{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg) translateY(-8px)}}
 @keyframes naik{50%{transform:translateY(-8px)}}
 @keyframes detak{0%,100%{transform:scale(1) rotate(-6deg)}30%{transform:scale(1.18) rotate(4deg)}}
-.kado{position:relative;height:420px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.kado{position:relative;height:480px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
 .box{background:none;border:0;padding:0;cursor:pointer;width:210px;z-index:1;-webkit-tap-highlight-color:transparent}
 .box svg{width:100%;stroke:none;overflow:visible}
 .box{animation:naik 1.8s ease-in-out infinite}
 .tutup{transition:transform .6s ease;transform-origin:30px 89px}
 .open .box{animation:none}
 .open .tutup{transform:translateY(-38px) rotate(-18deg)}
-.love-text{position:absolute;top:70px;left:0;right:0;margin:0;text-align:center;font:bold 40px Arial,Helvetica,sans-serif;color:#f0cfae;opacity:0;transform:translateY(110px) scale(.3);transition:.8s ease .25s}
+.love-text{position:absolute;z-index:2;top:170px;left:0;right:0;margin:0;text-align:center;font:400 48px/60px 'Great Vibes','Dancing Script',cursive;white-space:nowrap;text-shadow:0 0 14px rgba(240,207,174,.55);color:#f0cfae;opacity:0;transform:translateY(110px) scale(.3);transition:.8s ease .25s}
 .open .love-text{opacity:1;transform:none;transition-delay:1.1s}
 
 .musik{text-align:center}
 .mbox{display:block;margin:0 auto;width:230px;background:none;border:0;padding:30px 0 0;cursor:pointer;color:#f0cfae;-webkit-tap-highlight-color:transparent}
 .penari{display:block;width:170px;margin:0 auto -6px}
 .penari svg{width:100%;stroke:none}
-.main .penari{animation:dansa 3s linear infinite}
-.alas{display:block;height:18px;border-radius:50%;background:#a87350}
-.peti{display:flex;align-items:center;justify-content:center;height:70px;margin:4px 8px 0;border-radius:8px 8px 16px 16px;background:#7b4327;border:4px solid #a87350;font-size:30px}
+.mbox .penari{animation:none}
+.mbox{position:relative}
 .nada{position:absolute;left:8px;top:80px;font-size:30px;opacity:0}
 .nada.n2{left:auto;right:8px;top:50px}
 .main .nada{animation:nada 2s ease-out infinite}
 .main .n2{animation-delay:1s}
 .hint{margin:14px 0 0;font-size:13px;opacity:.7}
-@keyframes dansa{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
 @keyframes nada{0%{opacity:0;transform:translateY(20px)}30%{opacity:1}100%{opacity:0;transform:translateY(-50px)}}
 .panggung{display:block;perspective:600px;height:182px;margin-bottom:-8px}
 .penari{display:block;width:170px;height:182px;margin:0 auto;transform-style:preserve-3d}
 .penari svg.lapis{position:absolute;left:0;top:0;width:170px}
-.main .penari{animation:dansa 4s linear infinite}
-.alas{background:repeating-conic-gradient(#a87350 0 20deg,#f0cfae 20deg 30deg);height:30px;box-shadow:0 7px 0 #7b4327}
+
 .langit{position:absolute;inset:0;pointer-events:none}
 .langit svg{position:absolute;left:50%;top:0;stroke:none;fill:#f0cfae;opacity:0}
-@keyframes dansa{0%{transform:rotateY(0) translateY(0) rotateZ(0)}25%{transform:rotateY(90deg) translateY(-9px) rotateZ(3deg)}50%{transform:rotateY(180deg) translateY(0) rotateZ(0)}75%{transform:rotateY(270deg) translateY(-9px) rotateZ(-3deg)}100%{transform:rotateY(360deg) translateY(0) rotateZ(0)}}
+.ruang{display:block;height:130px;perspective:700px}
+.kubus{display:block;position:relative;width:140px;height:70px;margin:22px auto 0;transform-style:preserve-3d}
+.sisi{position:absolute;left:0;top:0;width:140px;height:70px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#7b4327;border:4px solid #a87350;font-size:30px;backface-visibility:hidden}
+.tutupkotak{position:absolute;left:0;top:-70px;width:140px;height:140px;box-sizing:border-box;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;background:#8a5233;border:4px solid #a87350;font-size:34px;line-height:1;transform:rotateX(90deg)}
+.panggung{position:relative;z-index:2;margin-bottom:-30px}
+.kupu{position:absolute;left:50%;top:0;width:28px;margin-left:-14px;pointer-events:none}
+.kupu svg{width:100%;stroke:none}
+.sayap{transform-origin:20px 16px}
+.main .sayap{animation:kepak .35s ease-in-out infinite alternate}
+@keyframes kepak{to{transform:scaleX(.35)}}
+.buket{padding:24px 10px 30px}
+svg.karangan{width:min(100%,360px);margin:0 auto;stroke:none;overflow:visible;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.karangan:focus:not(:focus-visible){outline:none}
+.batang{stroke:#3f6b3a;stroke-width:5;stroke-dasharray:1}
+.rangkaian{transform-origin:180px 450px}
+.tangkai{transform-origin:180px 315px}
+.kartu{transform-origin:188px 344px}
+.kartu text{font:400 25px 'Great Vibes','Dancing Script',cursive}
+.hidup .tangkai{animation:ayun 2.6s ease-in-out infinite;--a:2deg;--y:-2px}
+.hidup .kartu{animation:ayun 1.8s ease-in-out infinite;--a:6deg;--y:0px}
+@keyframes ayun{0%,100%{transform:none}25%{transform:rotate(var(--a)) translateY(var(--y))}75%{transform:rotate(calc(var(--a) * -1)) translateY(var(--y))}}
 </style>
 </head>
 <body>
@@ -88,94 +105,93 @@ svg.bungkus:focus:not(:focus-visible){outline:none}
   </div>
 </section>
 <section class="musik">
-  <button class="mbox" aria-label="Putar kotak musik" aria-pressed="false">
+  <button class="mbox main" aria-label="Kotak musik" aria-pressed="true">
     <span class="nada">&#9834;</span><span class="nada n2">&#9835;</span>
-    <span class="panggung"><span class="penari"><svg class="lapis" viewBox="0 0 160 170" style="transform:translateZ(-8px);filter:brightness(1)">
-      <!-- laki-laki -->
-      <circle cx="58" cy="32" r="17" fill="#f0cfae"/><path d="M40 32q-2-24 22-21 17 2 14 17-18 0-28-9z" fill="#7b4327"/>
-      <path d="M40 55q18-10 36 0l-4 56H44z" fill="#a87350"/><path d="M46 108h11l-1 56H45zM61 108h11l1 56H62z" fill="#7b4327"/>
-      <!-- perempuan -->
-      <circle cx="101" cy="42" r="16" fill="#f0cfae"/><path d="M84 40q2-24 24-18 17 8 10 40l-10-6q4-17-4-22-7 6-20 6z" fill="#7b4327"/>
-      <path d="M92 60h18l5 30 27 58q-40 16-82 0l27-58z" fill="#f0cfae"/><path d="M90 149v15M112 149v15" stroke="#f0cfae" stroke-width="6"/>
-      <!-- tangan -->
-      <path d="M48 62L30 52l-6-18M70 66q18 22 34 18" stroke="#a87350" stroke-width="8" fill="none"/><path d="M97 66L70 56M106 66L60 50 26 36" stroke="#f0cfae" stroke-width="6" fill="none"/>
-    </svg><svg class="lapis" viewBox="0 0 160 170" style="transform:translateZ(-6px);filter:brightness(0.65)">
-      <!-- laki-laki -->
-      <circle cx="58" cy="32" r="17" fill="#f0cfae"/><path d="M40 32q-2-24 22-21 17 2 14 17-18 0-28-9z" fill="#7b4327"/>
-      <path d="M40 55q18-10 36 0l-4 56H44z" fill="#a87350"/><path d="M46 108h11l-1 56H45zM61 108h11l1 56H62z" fill="#7b4327"/>
-      <!-- perempuan -->
-      <circle cx="101" cy="42" r="16" fill="#f0cfae"/><path d="M84 40q2-24 24-18 17 8 10 40l-10-6q4-17-4-22-7 6-20 6z" fill="#7b4327"/>
-      <path d="M92 60h18l5 30 27 58q-40 16-82 0l27-58z" fill="#f0cfae"/><path d="M90 149v15M112 149v15" stroke="#f0cfae" stroke-width="6"/>
-      <!-- tangan -->
-      <path d="M48 62L30 52l-6-18M70 66q18 22 34 18" stroke="#a87350" stroke-width="8" fill="none"/><path d="M97 66L70 56M106 66L60 50 26 36" stroke="#f0cfae" stroke-width="6" fill="none"/>
-    </svg><svg class="lapis" viewBox="0 0 160 170" style="transform:translateZ(-4px);filter:brightness(0.65)">
-      <!-- laki-laki -->
-      <circle cx="58" cy="32" r="17" fill="#f0cfae"/><path d="M40 32q-2-24 22-21 17 2 14 17-18 0-28-9z" fill="#7b4327"/>
-      <path d="M40 55q18-10 36 0l-4 56H44z" fill="#a87350"/><path d="M46 108h11l-1 56H45zM61 108h11l1 56H62z" fill="#7b4327"/>
-      <!-- perempuan -->
-      <circle cx="101" cy="42" r="16" fill="#f0cfae"/><path d="M84 40q2-24 24-18 17 8 10 40l-10-6q4-17-4-22-7 6-20 6z" fill="#7b4327"/>
-      <path d="M92 60h18l5 30 27 58q-40 16-82 0l27-58z" fill="#f0cfae"/><path d="M90 149v15M112 149v15" stroke="#f0cfae" stroke-width="6"/>
-      <!-- tangan -->
-      <path d="M48 62L30 52l-6-18M70 66q18 22 34 18" stroke="#a87350" stroke-width="8" fill="none"/><path d="M97 66L70 56M106 66L60 50 26 36" stroke="#f0cfae" stroke-width="6" fill="none"/>
-    </svg><svg class="lapis" viewBox="0 0 160 170" style="transform:translateZ(-2px);filter:brightness(0.65)">
-      <!-- laki-laki -->
-      <circle cx="58" cy="32" r="17" fill="#f0cfae"/><path d="M40 32q-2-24 22-21 17 2 14 17-18 0-28-9z" fill="#7b4327"/>
-      <path d="M40 55q18-10 36 0l-4 56H44z" fill="#a87350"/><path d="M46 108h11l-1 56H45zM61 108h11l1 56H62z" fill="#7b4327"/>
-      <!-- perempuan -->
-      <circle cx="101" cy="42" r="16" fill="#f0cfae"/><path d="M84 40q2-24 24-18 17 8 10 40l-10-6q4-17-4-22-7 6-20 6z" fill="#7b4327"/>
-      <path d="M92 60h18l5 30 27 58q-40 16-82 0l27-58z" fill="#f0cfae"/><path d="M90 149v15M112 149v15" stroke="#f0cfae" stroke-width="6"/>
-      <!-- tangan -->
-      <path d="M48 62L30 52l-6-18M70 66q18 22 34 18" stroke="#a87350" stroke-width="8" fill="none"/><path d="M97 66L70 56M106 66L60 50 26 36" stroke="#f0cfae" stroke-width="6" fill="none"/>
-    </svg><svg class="lapis" viewBox="0 0 160 170" style="transform:translateZ(0px);filter:brightness(0.65)">
-      <!-- laki-laki -->
-      <circle cx="58" cy="32" r="17" fill="#f0cfae"/><path d="M40 32q-2-24 22-21 17 2 14 17-18 0-28-9z" fill="#7b4327"/>
-      <path d="M40 55q18-10 36 0l-4 56H44z" fill="#a87350"/><path d="M46 108h11l-1 56H45zM61 108h11l1 56H62z" fill="#7b4327"/>
-      <!-- perempuan -->
-      <circle cx="101" cy="42" r="16" fill="#f0cfae"/><path d="M84 40q2-24 24-18 17 8 10 40l-10-6q4-17-4-22-7 6-20 6z" fill="#7b4327"/>
-      <path d="M92 60h18l5 30 27 58q-40 16-82 0l27-58z" fill="#f0cfae"/><path d="M90 149v15M112 149v15" stroke="#f0cfae" stroke-width="6"/>
-      <!-- tangan -->
-      <path d="M48 62L30 52l-6-18M70 66q18 22 34 18" stroke="#a87350" stroke-width="8" fill="none"/><path d="M97 66L70 56M106 66L60 50 26 36" stroke="#f0cfae" stroke-width="6" fill="none"/>
-    </svg><svg class="lapis" viewBox="0 0 160 170" style="transform:translateZ(2px);filter:brightness(0.65)">
-      <!-- laki-laki -->
-      <circle cx="58" cy="32" r="17" fill="#f0cfae"/><path d="M40 32q-2-24 22-21 17 2 14 17-18 0-28-9z" fill="#7b4327"/>
-      <path d="M40 55q18-10 36 0l-4 56H44z" fill="#a87350"/><path d="M46 108h11l-1 56H45zM61 108h11l1 56H62z" fill="#7b4327"/>
-      <!-- perempuan -->
-      <circle cx="101" cy="42" r="16" fill="#f0cfae"/><path d="M84 40q2-24 24-18 17 8 10 40l-10-6q4-17-4-22-7 6-20 6z" fill="#7b4327"/>
-      <path d="M92 60h18l5 30 27 58q-40 16-82 0l27-58z" fill="#f0cfae"/><path d="M90 149v15M112 149v15" stroke="#f0cfae" stroke-width="6"/>
-      <!-- tangan -->
-      <path d="M48 62L30 52l-6-18M70 66q18 22 34 18" stroke="#a87350" stroke-width="8" fill="none"/><path d="M97 66L70 56M106 66L60 50 26 36" stroke="#f0cfae" stroke-width="6" fill="none"/>
-    </svg><svg class="lapis" viewBox="0 0 160 170" style="transform:translateZ(4px);filter:brightness(0.65)">
-      <!-- laki-laki -->
-      <circle cx="58" cy="32" r="17" fill="#f0cfae"/><path d="M40 32q-2-24 22-21 17 2 14 17-18 0-28-9z" fill="#7b4327"/>
-      <path d="M40 55q18-10 36 0l-4 56H44z" fill="#a87350"/><path d="M46 108h11l-1 56H45zM61 108h11l1 56H62z" fill="#7b4327"/>
-      <!-- perempuan -->
-      <circle cx="101" cy="42" r="16" fill="#f0cfae"/><path d="M84 40q2-24 24-18 17 8 10 40l-10-6q4-17-4-22-7 6-20 6z" fill="#7b4327"/>
-      <path d="M92 60h18l5 30 27 58q-40 16-82 0l27-58z" fill="#f0cfae"/><path d="M90 149v15M112 149v15" stroke="#f0cfae" stroke-width="6"/>
-      <!-- tangan -->
-      <path d="M48 62L30 52l-6-18M70 66q18 22 34 18" stroke="#a87350" stroke-width="8" fill="none"/><path d="M97 66L70 56M106 66L60 50 26 36" stroke="#f0cfae" stroke-width="6" fill="none"/>
-    </svg><svg class="lapis" viewBox="0 0 160 170" style="transform:translateZ(6px);filter:brightness(0.65)">
-      <!-- laki-laki -->
-      <circle cx="58" cy="32" r="17" fill="#f0cfae"/><path d="M40 32q-2-24 22-21 17 2 14 17-18 0-28-9z" fill="#7b4327"/>
-      <path d="M40 55q18-10 36 0l-4 56H44z" fill="#a87350"/><path d="M46 108h11l-1 56H45zM61 108h11l1 56H62z" fill="#7b4327"/>
-      <!-- perempuan -->
-      <circle cx="101" cy="42" r="16" fill="#f0cfae"/><path d="M84 40q2-24 24-18 17 8 10 40l-10-6q4-17-4-22-7 6-20 6z" fill="#7b4327"/>
-      <path d="M92 60h18l5 30 27 58q-40 16-82 0l27-58z" fill="#f0cfae"/><path d="M90 149v15M112 149v15" stroke="#f0cfae" stroke-width="6"/>
-      <!-- tangan -->
-      <path d="M48 62L30 52l-6-18M70 66q18 22 34 18" stroke="#a87350" stroke-width="8" fill="none"/><path d="M97 66L70 56M106 66L60 50 26 36" stroke="#f0cfae" stroke-width="6" fill="none"/>
-    </svg><svg class="lapis" viewBox="0 0 160 170" style="transform:translateZ(8px);filter:brightness(1)">
-      <!-- laki-laki -->
-      <circle cx="58" cy="32" r="17" fill="#f0cfae"/><path d="M40 32q-2-24 22-21 17 2 14 17-18 0-28-9z" fill="#7b4327"/>
-      <path d="M40 55q18-10 36 0l-4 56H44z" fill="#a87350"/><path d="M46 108h11l-1 56H45zM61 108h11l1 56H62z" fill="#7b4327"/>
-      <!-- perempuan -->
-      <circle cx="101" cy="42" r="16" fill="#f0cfae"/><path d="M84 40q2-24 24-18 17 8 10 40l-10-6q4-17-4-22-7 6-20 6z" fill="#7b4327"/>
-      <path d="M92 60h18l5 30 27 58q-40 16-82 0l27-58z" fill="#f0cfae"/><path d="M90 149v15M112 149v15" stroke="#f0cfae" stroke-width="6"/>
-      <!-- tangan -->
-      <path d="M48 62L30 52l-6-18M70 66q18 22 34 18" stroke="#a87350" stroke-width="8" fill="none"/><path d="M97 66L70 56M106 66L60 50 26 36" stroke="#f0cfae" stroke-width="6" fill="none"/>
-    </svg></span></span>
-    <span class="alas"></span>
-    <span class="peti"><span>&#9829;</span></span>
+    <span class="kupu"><svg viewBox="0 0 40 32"><g class="sayap"><path d="M20 16C12-2-2 2 3 12q3 7 17 4C8 18 6 32 14 29q6-3 6-13zM20 16C28-2 42 2 37 12q-3 7-17 4 12 2 14 16 0 3-8-3-6-3-6-13z" fill="#f0cfae"/></g><path d="M20 8v18" stroke="#a87350" stroke-width="3"/></svg></span><span class="kupu"><svg viewBox="0 0 40 32"><g class="sayap"><path d="M20 16C12-2-2 2 3 12q3 7 17 4C8 18 6 32 14 29q6-3 6-13zM20 16C28-2 42 2 37 12q-3 7-17 4 12 2 14 16 0 3-8-3-6-3-6-13z" fill="#f0cfae"/></g><path d="M20 8v18" stroke="#a87350" stroke-width="3"/></svg></span><span class="kupu"><svg viewBox="0 0 40 32"><g class="sayap"><path d="M20 16C12-2-2 2 3 12q3 7 17 4C8 18 6 32 14 29q6-3 6-13zM20 16C28-2 42 2 37 12q-3 7-17 4 12 2 14 16 0 3-8-3-6-3-6-13z" fill="#f0cfae"/></g><path d="M20 8v18" stroke="#a87350" stroke-width="3"/></svg></span><span class="kupu"><svg viewBox="0 0 40 32"><g class="sayap"><path d="M20 16C12-2-2 2 3 12q3 7 17 4C8 18 6 32 14 29q6-3 6-13zM20 16C28-2 42 2 37 12q-3 7-17 4 12 2 14 16 0 3-8-3-6-3-6-13z" fill="#f0cfae"/></g><path d="M20 8v18" stroke="#a87350" stroke-width="3"/></svg></span><span class="kupu"><svg viewBox="0 0 40 32"><g class="sayap"><path d="M20 16C12-2-2 2 3 12q3 7 17 4C8 18 6 32 14 29q6-3 6-13zM20 16C28-2 42 2 37 12q-3 7-17 4 12 2 14 16 0 3-8-3-6-3-6-13z" fill="#f0cfae"/></g><path d="M20 8v18" stroke="#a87350" stroke-width="3"/></svg></span>
+    <span class="panggung"><span class="penari"><svg class="lapis" viewBox="0 0 160 170" style="transform:translateZ(-8px);filter:brightness(1)"><path d="M40 55Q14 100 20 150q18 6 30-4l8-88z" fill="#7b4327"/>
+<circle cx="58" cy="34" r="16" fill="#f0cfae"/><path d="M41 36q-3-22 21-20 17 2 14 17-18 0-28-9z" fill="#7b4327"/>
+<path d="M45 18l-2-16 9 7 7-9 7 9 9-7-2 16z" fill="#f0cfae"/>
+<path d="M41 55q17-9 34 0l-3 56H44z" fill="#a87350"/><path d="M45 57l28 38" stroke="#f0cfae" stroke-width="6"/><path d="M36 58h15M64 58h15" stroke="#f0cfae" stroke-width="6" stroke-linecap="round"/><path d="M44 103h28" stroke="#7b4327" stroke-width="6"/>
+<path d="M46 108h11l-1 56H45zM61 108h11l1 56H62z" fill="#7b4327"/><path d="M44 164h15M61 164h15" stroke="#a87350" stroke-width="5" stroke-linecap="round"/>
+<circle cx="101" cy="42" r="15" fill="#f0cfae"/><path d="M85 40q2-23 23-18 18 8 13 42 -6 14-14 8l4-34q-2-10-8-13-7 8-18 15z" fill="#7b4327"/>
+<path d="M90 27l3-13 7 8 5-12 5 12 7-6-2 14q-12-7-25-3z" fill="#f0cfae"/>
+<path d="M93 59h17l3 29H90z" fill="#f0cfae"/><circle cx="91" cy="63" r="7" fill="#f0cfae"/><circle cx="112" cy="63" r="7" fill="#f0cfae"/>
+<path d="M90 86h23q30 24 36 72-12 12-24 2-11 14-23 2-12 12-24-2-12 10-24-2 6-48 36-72z" fill="#f0cfae"/><path d="M76 122q26 18 52 0M66 142q36 24 72 0" stroke="#a87350" stroke-width="3" fill="none"/><path d="M90 87h23" stroke="#a87350" stroke-width="5"/>
+<path d="M46 62L30 52l-6-18M72 66q16 22 30 18" stroke="#a87350" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M95 66L72 56M108 66L60 50 26 36" stroke="#f0cfae" stroke-width="6" fill="none" stroke-linecap="round"/></svg><svg class="lapis" viewBox="0 0 160 170" style="transform:translateZ(-6px);filter:brightness(0.65)"><path d="M40 55Q14 100 20 150q18 6 30-4l8-88z" fill="#7b4327"/>
+<circle cx="58" cy="34" r="16" fill="#f0cfae"/><path d="M41 36q-3-22 21-20 17 2 14 17-18 0-28-9z" fill="#7b4327"/>
+<path d="M45 18l-2-16 9 7 7-9 7 9 9-7-2 16z" fill="#f0cfae"/>
+<path d="M41 55q17-9 34 0l-3 56H44z" fill="#a87350"/><path d="M45 57l28 38" stroke="#f0cfae" stroke-width="6"/><path d="M36 58h15M64 58h15" stroke="#f0cfae" stroke-width="6" stroke-linecap="round"/><path d="M44 103h28" stroke="#7b4327" stroke-width="6"/>
+<path d="M46 108h11l-1 56H45zM61 108h11l1 56H62z" fill="#7b4327"/><path d="M44 164h15M61 164h15" stroke="#a87350" stroke-width="5" stroke-linecap="round"/>
+<circle cx="101" cy="42" r="15" fill="#f0cfae"/><path d="M85 40q2-23 23-18 18 8 13 42 -6 14-14 8l4-34q-2-10-8-13-7 8-18 15z" fill="#7b4327"/>
+<path d="M90 27l3-13 7 8 5-12 5 12 7-6-2 14q-12-7-25-3z" fill="#f0cfae"/>
+<path d="M93 59h17l3 29H90z" fill="#f0cfae"/><circle cx="91" cy="63" r="7" fill="#f0cfae"/><circle cx="112" cy="63" r="7" fill="#f0cfae"/>
+<path d="M90 86h23q30 24 36 72-12 12-24 2-11 14-23 2-12 12-24-2-12 10-24-2 6-48 36-72z" fill="#f0cfae"/><path d="M76 122q26 18 52 0M66 142q36 24 72 0" stroke="#a87350" stroke-width="3" fill="none"/><path d="M90 87h23" stroke="#a87350" stroke-width="5"/>
+<path d="M46 62L30 52l-6-18M72 66q16 22 30 18" stroke="#a87350" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M95 66L72 56M108 66L60 50 26 36" stroke="#f0cfae" stroke-width="6" fill="none" stroke-linecap="round"/></svg><svg class="lapis" viewBox="0 0 160 170" style="transform:translateZ(-4px);filter:brightness(0.65)"><path d="M40 55Q14 100 20 150q18 6 30-4l8-88z" fill="#7b4327"/>
+<circle cx="58" cy="34" r="16" fill="#f0cfae"/><path d="M41 36q-3-22 21-20 17 2 14 17-18 0-28-9z" fill="#7b4327"/>
+<path d="M45 18l-2-16 9 7 7-9 7 9 9-7-2 16z" fill="#f0cfae"/>
+<path d="M41 55q17-9 34 0l-3 56H44z" fill="#a87350"/><path d="M45 57l28 38" stroke="#f0cfae" stroke-width="6"/><path d="M36 58h15M64 58h15" stroke="#f0cfae" stroke-width="6" stroke-linecap="round"/><path d="M44 103h28" stroke="#7b4327" stroke-width="6"/>
+<path d="M46 108h11l-1 56H45zM61 108h11l1 56H62z" fill="#7b4327"/><path d="M44 164h15M61 164h15" stroke="#a87350" stroke-width="5" stroke-linecap="round"/>
+<circle cx="101" cy="42" r="15" fill="#f0cfae"/><path d="M85 40q2-23 23-18 18 8 13 42 -6 14-14 8l4-34q-2-10-8-13-7 8-18 15z" fill="#7b4327"/>
+<path d="M90 27l3-13 7 8 5-12 5 12 7-6-2 14q-12-7-25-3z" fill="#f0cfae"/>
+<path d="M93 59h17l3 29H90z" fill="#f0cfae"/><circle cx="91" cy="63" r="7" fill="#f0cfae"/><circle cx="112" cy="63" r="7" fill="#f0cfae"/>
+<path d="M90 86h23q30 24 36 72-12 12-24 2-11 14-23 2-12 12-24-2-12 10-24-2 6-48 36-72z" fill="#f0cfae"/><path d="M76 122q26 18 52 0M66 142q36 24 72 0" stroke="#a87350" stroke-width="3" fill="none"/><path d="M90 87h23" stroke="#a87350" stroke-width="5"/>
+<path d="M46 62L30 52l-6-18M72 66q16 22 30 18" stroke="#a87350" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M95 66L72 56M108 66L60 50 26 36" stroke="#f0cfae" stroke-width="6" fill="none" stroke-linecap="round"/></svg><svg class="lapis" viewBox="0 0 160 170" style="transform:translateZ(-2px);filter:brightness(0.65)"><path d="M40 55Q14 100 20 150q18 6 30-4l8-88z" fill="#7b4327"/>
+<circle cx="58" cy="34" r="16" fill="#f0cfae"/><path d="M41 36q-3-22 21-20 17 2 14 17-18 0-28-9z" fill="#7b4327"/>
+<path d="M45 18l-2-16 9 7 7-9 7 9 9-7-2 16z" fill="#f0cfae"/>
+<path d="M41 55q17-9 34 0l-3 56H44z" fill="#a87350"/><path d="M45 57l28 38" stroke="#f0cfae" stroke-width="6"/><path d="M36 58h15M64 58h15" stroke="#f0cfae" stroke-width="6" stroke-linecap="round"/><path d="M44 103h28" stroke="#7b4327" stroke-width="6"/>
+<path d="M46 108h11l-1 56H45zM61 108h11l1 56H62z" fill="#7b4327"/><path d="M44 164h15M61 164h15" stroke="#a87350" stroke-width="5" stroke-linecap="round"/>
+<circle cx="101" cy="42" r="15" fill="#f0cfae"/><path d="M85 40q2-23 23-18 18 8 13 42 -6 14-14 8l4-34q-2-10-8-13-7 8-18 15z" fill="#7b4327"/>
+<path d="M90 27l3-13 7 8 5-12 5 12 7-6-2 14q-12-7-25-3z" fill="#f0cfae"/>
+<path d="M93 59h17l3 29H90z" fill="#f0cfae"/><circle cx="91" cy="63" r="7" fill="#f0cfae"/><circle cx="112" cy="63" r="7" fill="#f0cfae"/>
+<path d="M90 86h23q30 24 36 72-12 12-24 2-11 14-23 2-12 12-24-2-12 10-24-2 6-48 36-72z" fill="#f0cfae"/><path d="M76 122q26 18 52 0M66 142q36 24 72 0" stroke="#a87350" stroke-width="3" fill="none"/><path d="M90 87h23" stroke="#a87350" stroke-width="5"/>
+<path d="M46 62L30 52l-6-18M72 66q16 22 30 18" stroke="#a87350" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M95 66L72 56M108 66L60 50 26 36" stroke="#f0cfae" stroke-width="6" fill="none" stroke-linecap="round"/></svg><svg class="lapis" viewBox="0 0 160 170" style="transform:translateZ(0px);filter:brightness(0.65)"><path d="M40 55Q14 100 20 150q18 6 30-4l8-88z" fill="#7b4327"/>
+<circle cx="58" cy="34" r="16" fill="#f0cfae"/><path d="M41 36q-3-22 21-20 17 2 14 17-18 0-28-9z" fill="#7b4327"/>
+<path d="M45 18l-2-16 9 7 7-9 7 9 9-7-2 16z" fill="#f0cfae"/>
+<path d="M41 55q17-9 34 0l-3 56H44z" fill="#a87350"/><path d="M45 57l28 38" stroke="#f0cfae" stroke-width="6"/><path d="M36 58h15M64 58h15" stroke="#f0cfae" stroke-width="6" stroke-linecap="round"/><path d="M44 103h28" stroke="#7b4327" stroke-width="6"/>
+<path d="M46 108h11l-1 56H45zM61 108h11l1 56H62z" fill="#7b4327"/><path d="M44 164h15M61 164h15" stroke="#a87350" stroke-width="5" stroke-linecap="round"/>
+<circle cx="101" cy="42" r="15" fill="#f0cfae"/><path d="M85 40q2-23 23-18 18 8 13 42 -6 14-14 8l4-34q-2-10-8-13-7 8-18 15z" fill="#7b4327"/>
+<path d="M90 27l3-13 7 8 5-12 5 12 7-6-2 14q-12-7-25-3z" fill="#f0cfae"/>
+<path d="M93 59h17l3 29H90z" fill="#f0cfae"/><circle cx="91" cy="63" r="7" fill="#f0cfae"/><circle cx="112" cy="63" r="7" fill="#f0cfae"/>
+<path d="M90 86h23q30 24 36 72-12 12-24 2-11 14-23 2-12 12-24-2-12 10-24-2 6-48 36-72z" fill="#f0cfae"/><path d="M76 122q26 18 52 0M66 142q36 24 72 0" stroke="#a87350" stroke-width="3" fill="none"/><path d="M90 87h23" stroke="#a87350" stroke-width="5"/>
+<path d="M46 62L30 52l-6-18M72 66q16 22 30 18" stroke="#a87350" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M95 66L72 56M108 66L60 50 26 36" stroke="#f0cfae" stroke-width="6" fill="none" stroke-linecap="round"/></svg><svg class="lapis" viewBox="0 0 160 170" style="transform:translateZ(2px);filter:brightness(0.65)"><path d="M40 55Q14 100 20 150q18 6 30-4l8-88z" fill="#7b4327"/>
+<circle cx="58" cy="34" r="16" fill="#f0cfae"/><path d="M41 36q-3-22 21-20 17 2 14 17-18 0-28-9z" fill="#7b4327"/>
+<path d="M45 18l-2-16 9 7 7-9 7 9 9-7-2 16z" fill="#f0cfae"/>
+<path d="M41 55q17-9 34 0l-3 56H44z" fill="#a87350"/><path d="M45 57l28 38" stroke="#f0cfae" stroke-width="6"/><path d="M36 58h15M64 58h15" stroke="#f0cfae" stroke-width="6" stroke-linecap="round"/><path d="M44 103h28" stroke="#7b4327" stroke-width="6"/>
+<path d="M46 108h11l-1 56H45zM61 108h11l1 56H62z" fill="#7b4327"/><path d="M44 164h15M61 164h15" stroke="#a87350" stroke-width="5" stroke-linecap="round"/>
+<circle cx="101" cy="42" r="15" fill="#f0cfae"/><path d="M85 40q2-23 23-18 18 8 13 42 -6 14-14 8l4-34q-2-10-8-13-7 8-18 15z" fill="#7b4327"/>
+<path d="M90 27l3-13 7 8 5-12 5 12 7-6-2 14q-12-7-25-3z" fill="#f0cfae"/>
+<path d="M93 59h17l3 29H90z" fill="#f0cfae"/><circle cx="91" cy="63" r="7" fill="#f0cfae"/><circle cx="112" cy="63" r="7" fill="#f0cfae"/>
+<path d="M90 86h23q30 24 36 72-12 12-24 2-11 14-23 2-12 12-24-2-12 10-24-2 6-48 36-72z" fill="#f0cfae"/><path d="M76 122q26 18 52 0M66 142q36 24 72 0" stroke="#a87350" stroke-width="3" fill="none"/><path d="M90 87h23" stroke="#a87350" stroke-width="5"/>
+<path d="M46 62L30 52l-6-18M72 66q16 22 30 18" stroke="#a87350" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M95 66L72 56M108 66L60 50 26 36" stroke="#f0cfae" stroke-width="6" fill="none" stroke-linecap="round"/></svg><svg class="lapis" viewBox="0 0 160 170" style="transform:translateZ(4px);filter:brightness(0.65)"><path d="M40 55Q14 100 20 150q18 6 30-4l8-88z" fill="#7b4327"/>
+<circle cx="58" cy="34" r="16" fill="#f0cfae"/><path d="M41 36q-3-22 21-20 17 2 14 17-18 0-28-9z" fill="#7b4327"/>
+<path d="M45 18l-2-16 9 7 7-9 7 9 9-7-2 16z" fill="#f0cfae"/>
+<path d="M41 55q17-9 34 0l-3 56H44z" fill="#a87350"/><path d="M45 57l28 38" stroke="#f0cfae" stroke-width="6"/><path d="M36 58h15M64 58h15" stroke="#f0cfae" stroke-width="6" stroke-linecap="round"/><path d="M44 103h28" stroke="#7b4327" stroke-width="6"/>
+<path d="M46 108h11l-1 56H45zM61 108h11l1 56H62z" fill="#7b4327"/><path d="M44 164h15M61 164h15" stroke="#a87350" stroke-width="5" stroke-linecap="round"/>
+<circle cx="101" cy="42" r="15" fill="#f0cfae"/><path d="M85 40q2-23 23-18 18 8 13 42 -6 14-14 8l4-34q-2-10-8-13-7 8-18 15z" fill="#7b4327"/>
+<path d="M90 27l3-13 7 8 5-12 5 12 7-6-2 14q-12-7-25-3z" fill="#f0cfae"/>
+<path d="M93 59h17l3 29H90z" fill="#f0cfae"/><circle cx="91" cy="63" r="7" fill="#f0cfae"/><circle cx="112" cy="63" r="7" fill="#f0cfae"/>
+<path d="M90 86h23q30 24 36 72-12 12-24 2-11 14-23 2-12 12-24-2-12 10-24-2 6-48 36-72z" fill="#f0cfae"/><path d="M76 122q26 18 52 0M66 142q36 24 72 0" stroke="#a87350" stroke-width="3" fill="none"/><path d="M90 87h23" stroke="#a87350" stroke-width="5"/>
+<path d="M46 62L30 52l-6-18M72 66q16 22 30 18" stroke="#a87350" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M95 66L72 56M108 66L60 50 26 36" stroke="#f0cfae" stroke-width="6" fill="none" stroke-linecap="round"/></svg><svg class="lapis" viewBox="0 0 160 170" style="transform:translateZ(6px);filter:brightness(0.65)"><path d="M40 55Q14 100 20 150q18 6 30-4l8-88z" fill="#7b4327"/>
+<circle cx="58" cy="34" r="16" fill="#f0cfae"/><path d="M41 36q-3-22 21-20 17 2 14 17-18 0-28-9z" fill="#7b4327"/>
+<path d="M45 18l-2-16 9 7 7-9 7 9 9-7-2 16z" fill="#f0cfae"/>
+<path d="M41 55q17-9 34 0l-3 56H44z" fill="#a87350"/><path d="M45 57l28 38" stroke="#f0cfae" stroke-width="6"/><path d="M36 58h15M64 58h15" stroke="#f0cfae" stroke-width="6" stroke-linecap="round"/><path d="M44 103h28" stroke="#7b4327" stroke-width="6"/>
+<path d="M46 108h11l-1 56H45zM61 108h11l1 56H62z" fill="#7b4327"/><path d="M44 164h15M61 164h15" stroke="#a87350" stroke-width="5" stroke-linecap="round"/>
+<circle cx="101" cy="42" r="15" fill="#f0cfae"/><path d="M85 40q2-23 23-18 18 8 13 42 -6 14-14 8l4-34q-2-10-8-13-7 8-18 15z" fill="#7b4327"/>
+<path d="M90 27l3-13 7 8 5-12 5 12 7-6-2 14q-12-7-25-3z" fill="#f0cfae"/>
+<path d="M93 59h17l3 29H90z" fill="#f0cfae"/><circle cx="91" cy="63" r="7" fill="#f0cfae"/><circle cx="112" cy="63" r="7" fill="#f0cfae"/>
+<path d="M90 86h23q30 24 36 72-12 12-24 2-11 14-23 2-12 12-24-2-12 10-24-2 6-48 36-72z" fill="#f0cfae"/><path d="M76 122q26 18 52 0M66 142q36 24 72 0" stroke="#a87350" stroke-width="3" fill="none"/><path d="M90 87h23" stroke="#a87350" stroke-width="5"/>
+<path d="M46 62L30 52l-6-18M72 66q16 22 30 18" stroke="#a87350" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M95 66L72 56M108 66L60 50 26 36" stroke="#f0cfae" stroke-width="6" fill="none" stroke-linecap="round"/></svg><svg class="lapis" viewBox="0 0 160 170" style="transform:translateZ(8px);filter:brightness(1)"><path d="M40 55Q14 100 20 150q18 6 30-4l8-88z" fill="#7b4327"/>
+<circle cx="58" cy="34" r="16" fill="#f0cfae"/><path d="M41 36q-3-22 21-20 17 2 14 17-18 0-28-9z" fill="#7b4327"/>
+<path d="M45 18l-2-16 9 7 7-9 7 9 9-7-2 16z" fill="#f0cfae"/>
+<path d="M41 55q17-9 34 0l-3 56H44z" fill="#a87350"/><path d="M45 57l28 38" stroke="#f0cfae" stroke-width="6"/><path d="M36 58h15M64 58h15" stroke="#f0cfae" stroke-width="6" stroke-linecap="round"/><path d="M44 103h28" stroke="#7b4327" stroke-width="6"/>
+<path d="M46 108h11l-1 56H45zM61 108h11l1 56H62z" fill="#7b4327"/><path d="M44 164h15M61 164h15" stroke="#a87350" stroke-width="5" stroke-linecap="round"/>
+<circle cx="101" cy="42" r="15" fill="#f0cfae"/><path d="M85 40q2-23 23-18 18 8 13 42 -6 14-14 8l4-34q-2-10-8-13-7 8-18 15z" fill="#7b4327"/>
+<path d="M90 27l3-13 7 8 5-12 5 12 7-6-2 14q-12-7-25-3z" fill="#f0cfae"/>
+<path d="M93 59h17l3 29H90z" fill="#f0cfae"/><circle cx="91" cy="63" r="7" fill="#f0cfae"/><circle cx="112" cy="63" r="7" fill="#f0cfae"/>
+<path d="M90 86h23q30 24 36 72-12 12-24 2-11 14-23 2-12 12-24-2-12 10-24-2 6-48 36-72z" fill="#f0cfae"/><path d="M76 122q26 18 52 0M66 142q36 24 72 0" stroke="#a87350" stroke-width="3" fill="none"/><path d="M90 87h23" stroke="#a87350" stroke-width="5"/>
+<path d="M46 62L30 52l-6-18M72 66q16 22 30 18" stroke="#a87350" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M95 66L72 56M108 66L60 50 26 36" stroke="#f0cfae" stroke-width="6" fill="none" stroke-linecap="round"/></svg></span></span>
+    <span class="ruang"><span class="kubus"><span class="tutupkotak"></span><span class="sisi" style="transform:rotateY(0deg) translateZ(70px)">&#9829;</span><span class="sisi" style="transform:rotateY(90deg) translateZ(70px)">&#9829;</span><span class="sisi" style="transform:rotateY(180deg) translateZ(70px)">&#9829;</span><span class="sisi" style="transform:rotateY(270deg) translateZ(70px)">&#9829;</span></span></span>
   </button>
-  <p class="hint">Tap the music box</p>
 </section>
 <section>
   <h2>Top Artist</h2>
@@ -187,24 +203,41 @@ svg.bungkus:focus:not(:focus-visible){outline:none}
 </section>
 <section>
   <h2>&#9719; Time Spent With You</h2>
-  <p class="big">3.000 Jam<br>&asymp; 125 Hari</p>
-  <p class="sub">Dan anehnya,<br>masih terasa kurang.</p>
+  <p class="big">&gt;3000 Jam<br>&asymp; 125 Hari</p>
+  <p class="sub">I always wanna be yours and your side.</p>
 </section>
 <section>
   <div class="note">Now, there&rsquo;s one more thing waiting for you&hellip;</div>
   <div class="coklat">
-    <svg class="bungkus" viewBox="0 0 240 370" role="button" tabindex="0" aria-label="Cokelat, ketuk untuk memakan">
-      <g class="p"><rect x="34" y="18" width="54" height="54" rx="7" fill="#7b4327" stroke="#2e1408" stroke-width="4"/><rect x="44" y="28" width="34" height="34" rx="4" fill="#94542f"/></g><g class="p"><rect x="92" y="18" width="54" height="54" rx="7" fill="#7b4327" stroke="#2e1408" stroke-width="4"/><rect x="102" y="28" width="34" height="34" rx="4" fill="#94542f"/></g><g class="p"><rect x="150" y="18" width="54" height="54" rx="7" fill="#7b4327" stroke="#2e1408" stroke-width="4"/><rect x="160" y="28" width="34" height="34" rx="4" fill="#94542f"/></g><g class="p"><rect x="34" y="76" width="54" height="54" rx="7" fill="#7b4327" stroke="#2e1408" stroke-width="4"/><rect x="44" y="86" width="34" height="34" rx="4" fill="#94542f"/></g><g class="p"><rect x="92" y="76" width="54" height="54" rx="7" fill="#7b4327" stroke="#2e1408" stroke-width="4"/><rect x="102" y="86" width="34" height="34" rx="4" fill="#94542f"/></g><g class="p"><rect x="150" y="76" width="54" height="54" rx="7" fill="#7b4327" stroke="#2e1408" stroke-width="4"/><rect x="160" y="86" width="34" height="34" rx="4" fill="#94542f"/></g><g class="p"><rect x="34" y="134" width="54" height="54" rx="7" fill="#7b4327" stroke="#2e1408" stroke-width="4"/><rect x="44" y="144" width="34" height="34" rx="4" fill="#94542f"/></g><g class="p"><rect x="92" y="134" width="54" height="54" rx="7" fill="#7b4327" stroke="#2e1408" stroke-width="4"/><rect x="102" y="144" width="34" height="34" rx="4" fill="#94542f"/></g><g class="p"><rect x="150" y="134" width="54" height="54" rx="7" fill="#7b4327" stroke="#2e1408" stroke-width="4"/><rect x="160" y="144" width="34" height="34" rx="4" fill="#94542f"/></g><g class="p"><rect x="34" y="192" width="54" height="54" rx="7" fill="#7b4327" stroke="#2e1408" stroke-width="4"/><rect x="44" y="202" width="34" height="34" rx="4" fill="#94542f"/></g><g class="p"><rect x="92" y="192" width="54" height="54" rx="7" fill="#7b4327" stroke="#2e1408" stroke-width="4"/><rect x="102" y="202" width="34" height="34" rx="4" fill="#94542f"/></g><g class="p"><rect x="150" y="192" width="54" height="54" rx="7" fill="#7b4327" stroke="#2e1408" stroke-width="4"/><rect x="160" y="202" width="34" height="34" rx="4" fill="#94542f"/></g>
-      <path d="M24 250l26 18 22-22 26 24 24-20 24 22 26-26 20 20 24-16v60H24z" fill="#f0cfae" stroke="#2e1408" stroke-width="5"/>
-      <path d="M26 290h188v64q0 10-10 10H36q-10 0-10-10z" fill="#a87350" stroke="#2e1408" stroke-width="5"/>
-      <path d="M46 314h148M70 338h100" stroke="#f0cfae" stroke-width="6"/>
+    <svg class="bungkus" viewBox="0 0 240 250" role="button" tabindex="0" aria-label="Kucing membawa cokelat, ketuk untuk mendengar meow">
+      <defs>
+        <mask id="gigitA" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="250"><rect width="240" height="250" fill="#fff"/><g class="bekasA" fill="#000"></g></mask>
+        <mask id="gigitB" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="250"><rect width="240" height="250" fill="#fff"/><g class="bekasB" fill="#000"></g></mask>
+      </defs>
+      <g class="kucing">
+      <g fill="#fff" stroke="#20110a" stroke-width="5"><ellipse cx="96" cy="226" rx="16" ry="12"/><ellipse cx="144" cy="226" rx="16" ry="12"/></g>
+      <g mask="url(#gigitA)"><rect x="46" y="26" width="148" height="203" rx="11" fill="#20110a"/></g>
+      <g mask="url(#gigitB)">
+        <rect x="51" y="31" width="138" height="193" rx="7" fill="#8a4a2b"/>
+        <path d="M120 31V224M51 186H189M51 100H189" stroke="#5e2f18" stroke-width="3.5"/>
+        <g fill="#c27a4c" opacity=".85"><rect x="58" y="38" width="5" height="24" rx="2.5"/><rect x="127" y="38" width="5" height="24" rx="2.5"/><rect x="58" y="156" width="5" height="16" rx="2.5"/><rect x="127" y="156" width="5" height="16" rx="2.5"/><rect x="58" y="193" width="5" height="22" rx="2.5"/><rect x="127" y="193" width="5" height="22" rx="2.5"/></g>
+      </g>
+      <path d="M64 118C64 100 66 82 70 62L98 82Q120 76 142 82L170 62C174 82 176 100 176 118C176 140 152 150 120 150S64 140 64 118Z" fill="#fff" stroke="#20110a" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M110 86V96M120 85V97M130 86V96" stroke="#b9b9b9" stroke-width="3.5" stroke-linecap="round"/>
+      <g fill="#20110a"><circle cx="96" cy="117" r="4.8"/><circle cx="144" cy="117" r="4.8"/></g>
+      <g fill="#fff"><circle cx="97.5" cy="115.5" r="1.4"/><circle cx="145.5" cy="115.5" r="1.4"/></g>
+      <path d="M110 123Q114 131 120 124Q126 131 130 123" fill="none" stroke="#20110a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <g fill="#f7a8c4"><ellipse cx="80" cy="127" rx="8" ry="5.5"/><ellipse cx="160" cy="127" rx="8" ry="5.5"/></g>
+      <path d="M60 113L38 108M60 122L36 124M62 131L42 139M180 113L202 108M180 122L204 124M178 131L198 139" stroke="#20110a" stroke-width="3.2" stroke-linecap="round"/>
+      <g fill="#fff" stroke="#20110a" stroke-width="5"><circle cx="50" cy="154" r="12"/><circle cx="190" cy="154" r="12"/></g>
+      </g>
     </svg>
   </div>
-  <p class="judul">Chocolate for sweetest girl</p>
+  <p class="judul">Look! the cat brought u choco.</p>
 </section>
 <section class="kado">
   <div class="langit" aria-hidden="true"></div>
-  <p class="love-text">I love you</p>
+  <p class="love-text">I Love You</p>
   <button class="box" aria-label="Buka kado" aria-expanded="false">
     <svg viewBox="0 0 200 200">
       <g class="tutup"><path d="M100 55C60 5 30 45 100 55C170 45 140 5 100 55z" stroke="#f0cfae" stroke-width="8" fill="none"/><rect x="22" y="55" width="156" height="34" rx="6" fill="#a87350"/><rect x="88" y="55" width="24" height="34" fill="#f0cfae"/></g>
@@ -212,12 +245,66 @@ svg.bungkus:focus:not(:focus-visible){outline:none}
     </svg>
   </button>
 </section>
+<section class="buket">
+  <svg class="karangan" viewBox="0 0 360 500" role="button" tabindex="0" aria-label="Buket tulip merah dengan kartu: Merry Christmas. - Jeremy. Ketuk untuk menumbuhkan lagi">
+    <g class="rangkaian">
+      <g stroke="#e3bd9b" stroke-width="2.5" stroke-linejoin="round">
+        <path d="M40 38L272 34L292 150L196 300L96 262L50 170Z" fill="#c99a74" fill-opacity=".7"/>
+        <path d="M24 114L66 86L198 298L150 332Z" fill="#bd8a63" fill-opacity=".8"/>
+        <path d="M302 102L338 130L254 312L198 296Z" fill="#b98760" fill-opacity=".8"/>
+        <path d="M30 58L72 30L200 300L150 328Z" fill="#b07c55" fill-opacity=".8"/>
+        <path d="M20 166L60 134L198 296L150 334Z" fill="#a87350" fill-opacity=".85"/>
+        <path d="M296 52L330 72L246 300L190 292Z" fill="#a87350" fill-opacity=".78"/>
+        <path d="M306 152L342 192L262 322L206 300Z" fill="#bd8a63" fill-opacity=".82"/>
+      </g>
+      <g class="ladang"></g>
+      <path d="M94 250Q122 236 140 266Q158 248 180 274Q198 244 222 260Q240 228 272 242Q260 268 286 282Q266 316 232 320Q204 336 178 320Q142 334 118 310Q90 300 94 250Z" fill="#eef1ef" stroke="#c6cdc8" stroke-width="2.5"/>
+      <path d="M140 266Q146 294 178 320M222 260Q212 292 232 320M270 262Q250 276 244 300" fill="none" stroke="#c6cdc8" stroke-width="2.5"/>
+      <path d="M118 308Q176 336 240 308L224 344L264 452Q224 440 198 462L150 450Q124 460 96 440L138 344Z" fill="#b07c55" stroke="#e3bd9b" stroke-width="2.5" stroke-linejoin="round"/>
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M180 340C140 350 118 402 132 418C150 428 164 368 180 340C196 372 230 412 244 394C250 374 214 340 180 340ZM176 342Q162 404 126 462M184 342Q182 398 166 446" stroke="#d6cdb0" stroke-width="12"/><path d="M180 340C140 350 118 402 132 418C150 428 164 368 180 340C196 372 230 412 244 394C250 374 214 340 180 340ZM176 342Q162 404 126 462M184 342Q182 398 166 446" stroke="#f8f2df" stroke-width="8"/></g>
+      <ellipse cx="180" cy="340" rx="15" ry="10" fill="#f8f2df" stroke="#d6cdb0" stroke-width="2.5"/>
+      <g class="kartu">
+        <g transform="translate(-14 0) rotate(4 274 450)">
+          <rect x="188" y="412" width="170" height="76" rx="8" fill="#fbeedd" stroke="#a87350" stroke-width="2"/>
+          <circle cx="201" cy="423" r="4" fill="#5a3424"/>
+          <g fill="#6e0f27" text-anchor="middle" font-family="'Great Vibes','Dancing Script',cursive"><text x="275" y="447">Merry Christmas.</text><text x="290" y="475">- Jeremy</text></g>
+        </g>
+        <path d="M188 344Q214 380 200 420" stroke="#f0cfae" stroke-width="2" fill="none"/>
+      </g>
+    </g>
+  </svg>
+</section>
 </main>
 <script>
-const bar=document.querySelector('.bungkus'),p=[...bar.querySelectorAll('.p')];let n=0;
+const bar=document.querySelector('.bungkus'),bekasA=bar.querySelector('.bekasA'),bekasB=bar.querySelector('.bekasB');let n=0,tap=0;
+/* gigitan hanya di sisi atas kiri dan atas kanan kucing, bergantian: [x, y, besar] */
+const gigitan=[[50,32,20],[190,32,20],[58,62,19],[182,62,19],[72,30,15],[168,30,15],[54,94,19],[186,94,19]];
+const bulat=(x,y,r)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'"/>';
+function potong(x,y,r){
+  let b=bulat(x,y,r-5);
+  for(let i=0;i<7;i++){const t=i/7*Math.PI*2;b+=bulat(x+Math.cos(t)*(r-6),y+Math.sin(t)*(r-6),8);}
+  return b;
+}
+function keluarMeow(sisi,y){
+  const t=document.createElementNS('http://www.w3.org/2000/svg','text');
+  t.textContent='meow!';
+  t.setAttribute('x',sisi<0?38:202);t.setAttribute('y',y);
+  t.setAttribute('text-anchor',sisi<0?'end':'start');
+  t.setAttribute('font-size','12');t.setAttribute('font-weight','bold');
+  t.setAttribute('fill','#fff4e0');t.setAttribute('stroke','#20110a');t.setAttribute('stroke-width','3');
+  t.setAttribute('paint-order','stroke');t.setAttribute('stroke-linejoin','round');
+  t.style.pointerEvents='none';t.style.opacity='0';
+  bar.appendChild(t);
+  t.animate([{opacity:0,transform:'translate(0,6px)'},{opacity:1,transform:'translate('+sisi*5+'px,-2px)',offset:.25},{opacity:1,transform:'translate('+sisi*14+'px,-8px)',offset:.7},{opacity:0,transform:'translate('+sisi*20+'px,-12px)'}],{duration:1000,easing:'ease-out'}).onfinish=()=>t.remove();
+}
 function makan(){
-  if(n<p.length)p[n++].classList.add('eaten');
-  else{n=0;p.forEach(x=>x.classList.remove('eaten'));}
+  const sisi=tap%2?1:-1,yy=n<gigitan.length?gigitan[n][1]:32;tap++;
+  keluarMeow(sisi,yy);
+  bar.querySelector('.kucing').animate([{transform:'none'},{transform:'translateY(6px)'},{transform:'none'}],{duration:250});
+  if(n===gigitan.length){n=0;bekasA.innerHTML='';bekasB.innerHTML='';return;}
+  const [x,y,r]=gigitan[n++];
+  bekasA.insertAdjacentHTML('beforeend',potong(x,y,r));
+  bekasB.insertAdjacentHTML('beforeend',potong(x,y,r+4));
 }
 bar.addEventListener('click',makan);
 bar.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();makan()}});
@@ -231,12 +318,18 @@ function hati(ukuran){
 const pos=(x,y,k)=>'translate('+x+'px,'+y+'px) scale('+k+')';
 function kembangApi(){
   const s=hati(60);
-  s.animate([{opacity:1,transform:pos(0,290,.3)},{opacity:1,transform:pos(0,80,1.2)}],{duration:1100,easing:'ease-out',fill:'forwards'}).onfinish=()=>{
+  s.animate([{opacity:1,transform:pos(0,350,.3)},{opacity:1,transform:pos(0,150,1.2)}],{duration:1100,easing:'ease-out',fill:'forwards'}).onfinish=()=>{
     s.remove();
     for(let i=0;i<32;i++){
-      const t=i/32*Math.PI*2,r=i%2?155:90,x=Math.cos(t)*r,y=80+Math.sin(t)*r,h=hati(i%2?18:26);
+      const t=i/32*Math.PI*2,r=i%2?155:112,x=Math.cos(t)*r,y=155+Math.sin(t)*r,h=hati(i%2?18:26);
       if(i%3===0)h.style.fill='#a87350';
-      h.animate([{opacity:1,transform:pos(0,80,.2)},{opacity:1,transform:pos(x,y,1),offset:.55},{opacity:.85,transform:pos(x,y+35,.8)}],{duration:1900,easing:'ease-out',fill:'forwards'});
+      const ledak=h.animate([{opacity:1,transform:pos(0,150,.2)},{opacity:1,transform:pos(x,y,1),offset:.55},{opacity:.85,transform:pos(x,y+35,.8)}],{duration:1900,easing:'ease-out',fill:'forwards'});
+      ledak.onfinish=()=>h.animate([
+        {opacity:.85,transform:pos(x,y+35,.8)},
+        {opacity:1,transform:pos(x+6,y+23,1.2)+' rotate(12deg)'},
+        {opacity:.6,transform:pos(x-6,y+45,.7)+' rotate(-12deg)'},
+        {opacity:.85,transform:pos(x,y+35,.8)}
+      ],{duration:1600+i%5*250,iterations:Infinity,easing:'ease-in-out'});
     }
   };
 }
@@ -247,6 +340,71 @@ box.addEventListener('click',()=>{
   langit.innerHTML='';
   if(buka)kembangApi();
 });
+const mbox=document.querySelector('.mbox'),penari=mbox.querySelector('.penari'),kubus=mbox.querySelector('.kubus');
+let sudut=25,lalu=0,fase=0;
+const kupu=[...mbox.querySelectorAll('.kupu')];
+function putar(t){
+  if(mbox.classList.contains('main')&&lalu)sudut=(sudut+Math.min(t-lalu,50)*0.08)%360;
+  if(mbox.classList.contains('main')&&lalu)fase+=Math.min(t-lalu,50)*0.0012;
+  kupu.forEach((k,i)=>{
+    const a=fase+i*Math.PI*2/kupu.length,depan=Math.sin(a);
+    k.style.transform='translate('+Math.cos(a)*105+'px,'+(75+i%3*35+depan*18+Math.sin(fase*3+i)*8)+'px) scale('+(1+depan*.25)+')';
+    k.style.zIndex=depan>0?3:1;
+  });
+  lalu=t;
+  const r=sudut*Math.PI/180;
+  penari.style.transform='rotateY('+sudut+'deg)';
+  kubus.style.transform='rotateX(-24deg)';
+  requestAnimationFrame(putar);
+}
+requestAnimationFrame(putar);
+mbox.addEventListener('click',()=>{
+  const jalan=mbox.classList.toggle('main');
+  mbox.setAttribute('aria-pressed',jalan);
+});
+</script>
+<script>
+{
+const buket=document.querySelector('.buket'),gbr=buket.querySelector('.karangan'),ladang=buket.querySelector('.ladang');
+const tulip='<path d="M-3-31C22-30 26 4 0 27C-26 4-22-30-3-31Z" fill="#8f0f1c"/><g stroke="#ff6b78" stroke-width="1.8" stroke-linejoin="round"><path class="l1" d="M2 29C-31 27-35-2-26-25C-14-34 3-26 8-2C10 14 8 23 2 29Z" fill="#d11f30"/><path class="l2" d="M-2 29C31 27 35-2 26-25C14-34-3-26-8-2C-10 14-8 23-2 29Z" fill="#e0283a"/></g>';
+ladang.innerHTML=[-48,-26,-4,22,46].map((a,i)=>'<g transform="translate(180 306) rotate('+a+')"><path class="daun" d="M0 0C-22-40-12-100 8-140C22-90 20-40 0 0Z" fill="'+(i%2?'#33521f':'#56742d')+'"/></g>').join('');
+const daun=[...ladang.querySelectorAll('.daun')];
+/* posisi tulip: [x, y, miring] */
+const bunga=[[140,118,-8],[206,104,6],[264,150,28],[96,176,-28],[158,176,-4],[222,186,8]].map(([x,y,miring],i)=>{
+  ladang.insertAdjacentHTML('beforeend','<g class="tangkai" style="animation-delay:'+i*.17+'s"><path class="batang" pathLength="1" d="M180 315Q'+(180+(x-180)*.2)+' '+(y+340)/2+' '+x+' '+(y+22)+'"/><g class="kepala">'+tulip+'</g></g>');
+  const g=ladang.lastChild,q=c=>g.querySelector('.'+c),batang=q('batang');
+  return {i,miring,batang,panjang:batang.getTotalLength(),kepala:q('kepala'),l1:q('l1'),l2:q('l2')};
+});
+const halus=t=>t<=0?0:t>=1?1:t*t*(3-2*t);
+function gambar(d){
+  daun.forEach((el,i)=>el.setAttribute('transform','scale('+halus((d-i*.15)/1.6)+')'));
+  bunga.forEach(f=>{
+    const w=d-f.i*.25,naik=halus(w/1.5),mekar=halus((w-1.1)/1.2),k=.3+.35*naik+.45*mekar;
+    f.batang.style.strokeDashoffset=1-naik;
+    const p=f.batang.getPointAtLength(f.panjang*naik);
+    f.kepala.setAttribute('transform','translate('+p.x+' '+p.y+') rotate('+f.miring*naik+') scale('+k+') translate(0 -22)');
+    f.l1.setAttribute('transform','rotate('+16*(1-mekar)+' 0 26)');
+    f.l2.setAttribute('transform','rotate('+-16*(1-mekar)+' 0 26)');
+  });
+}
+let mulai=0,raf=0;
+function langkah(t){
+  mulai=mulai||t;
+  const d=(t-mulai)/1000;
+  gambar(d);
+  if(d<4)raf=requestAnimationFrame(langkah);else buket.classList.add('hidup');
+}
+function tumbuh(){
+  cancelAnimationFrame(raf);
+  buket.classList.remove('hidup');
+  mulai=0;
+  raf=requestAnimationFrame(langkah);
+}
+gambar(0);
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();tumbuh();}},{threshold:.5}).observe(gbr);
+gbr.addEventListener('click',tumbuh);
+gbr.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tumbuh()}});
+}
 </script>
 </body>
 </html>
