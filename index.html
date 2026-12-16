@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merry Christmas, Love</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;background:#3d0710;display:flex;align-items:flex-end;justify-content:center;padding:20px 0 40px;font-family:Verdana,sans-serif;overflow-x:hidden}
+.env{position:relative;width:320px;height:220px;background:#d9c39a;cursor:pointer;box-shadow:0 10px 40px #0008;perspective:800px;margin-bottom:8vh}
+.front{position:absolute;inset:0;z-index:3;background:#e6cfa7;clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%)}
+.flap{position:absolute;top:0;left:0;width:100%;height:125px;z-index:4;background:#ecdeb8;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .6s,z-index 0s .6s}
+.letter{position:absolute;left:10px;width:300px;bottom:8px;height:200px;overflow:hidden;z-index:2;background:#fffaf3;color:#3a2a2a;padding:18px;font-size:12px;line-height:1.6;transition:height .9s ease,transform .9s ease;box-shadow:0 0 10px #0004;visibility:hidden}
+.letter strong{display:block;font-size:15px;margin-bottom:8px;color:#6e0f1f;text-align:center}
+.letter p{margin:0}
+.letter a{color:#8b1426;font-weight:bold}
+.heart{position:absolute;z-index:5;left:50%;top:125px;transform:translate(-50%,-50%);font-size:36px;color:#a3081c;transition:opacity .3s}
+.open .flap{transform:rotateX(180deg);z-index:1}
+.open .letter{visibility:visible;height:260px;transform:translateY(-187px);transition:height .9s ease .6s,transform .9s ease .6s,visibility 0s .5s}
+.open .heart{opacity:0}
+</style>
+</head>
+<body>
+<div class="env">
+  <div class="flap"></div>
+  <div class="letter">
+    <strong>Merry Christmas, Love</strong>
+    <p>Beyy, thanks for being a part of my life and for sharing your stories with me. I want you to know that you are truly precious to me. Kalau ditanya salah satu alasan aku masih hidup mungkin setengahnya ada di kamu. Forget it, sounds weird. Selain terima kasih aku juga ingin menyampaikan maaf atas kurangnya waktu to be spent together. <a href="choco.html">Kuharap ini bisa menjadi permintaan maaf yang layak.</a></p>
+  </div>
+  <div class="front"></div>
+  <div class="heart">&#10084;</div>
+</div>
+<script>
+const e=document.querySelector('.env');
+e.addEventListener('click',ev=>{if(!ev.target.closest('.letter'))e.classList.toggle('open')});
+</script>
+</body>
+</html>
