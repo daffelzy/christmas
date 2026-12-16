@@ -8,9 +8,10 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap">
 <style>
 html,body{height:auto;overflow-x:hidden;overflow-y:auto}
-body{display:block;perspective:none;transform-style:flat;background:#24120b;color:#f0cfae;font-family:Arial,Helvetica,sans-serif}
-main{max-width:520px;margin:0 auto;padding:20px 16px 60px}
-section{background:#170a05;border-radius:18px;padding:28px 22px;margin-bottom:18px;overflow:hidden}
+body{display:block;perspective:none;transform-style:flat;background:#3a1e11 url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27140%27%20height=%27140%27%3E%3Cg%20stroke=%27%23f0cfae%27%20stroke-opacity=%27.16%27%20stroke-width=%271.6%27%20stroke-linecap=%27round%27%20fill=%27none%27%3E%3Cg%20transform=%27translate(34%2036)%27%3E%3Cpath%20d=%27M0-10V10M-8.7-5L8.7%205M-8.7%205L8.7-5%27/%3E%3Cpath%20d=%27M-3-8L0-5L3-8M-3%208L0%205L3%208%27%20/%3E%3C/g%3E%3Cg%20transform=%27translate(104%2092)%27%3E%3Cpath%20d=%27M0-8V8M-7-4L7%204M-7%204L7-4%27/%3E%3C/g%3E%3C/g%3E%3Cg%20fill=%27%23f0cfae%27%20fill-opacity=%27.14%27%3E%3Ccircle%20cx=%2796%27%20cy=%2722%27%20r=%272.2%27/%3E%3Ccircle%20cx=%2720%27%20cy=%27100%27%20r=%271.8%27/%3E%3Ccircle%20cx=%2764%27%20cy=%2770%27%20r=%271.5%27/%3E%3Ccircle%20cx=%27128%27%20cy=%27134%27%20r=%271.6%27/%3E%3C/g%3E%3C/svg%3E") repeat fixed;color:#f0cfae;font-family:Arial,Helvetica,sans-serif}
+#salju{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:0}
+main{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:20px 16px 60px}
+section{background:transparent;border-radius:18px;padding:28px 22px;margin-bottom:18px;overflow:hidden}
 h1{font-size:44px;line-height:1.05;margin:0;text-align:center}
 h1 i{display:block;font-size:54px}
 h2{font-size:17px;font-weight:normal;margin:0 0 14px}
@@ -26,7 +27,7 @@ h1{animation:naik 2.4s ease-in-out infinite}
 .line b{display:block;height:100%;width:35%;border-radius:5px;background:#f0cfae}
 .ctrl{display:flex;justify-content:center;align-items:center;gap:36px;font-size:24px}
 .play{width:62px;height:62px;border-radius:50%;background:#f0cfae;display:flex;align-items:center;justify-content:center}
-.play::after{content:"";border-left:20px solid #170a05;border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:6px}
+.play::after{content:"";border-left:20px solid #3a1e11;border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:6px}
 .note{background:#f0cfae;color:#24120b;border-radius:30px;padding:14px 18px;text-align:center;font-weight:bold;line-height:1.4}
 .coklat{display:flex;justify-content:center;padding:30px 0 10px}
 svg.bungkus{overflow:visible;width:min(100%,300px);cursor:pointer;stroke:none;touch-action:manipulation;user-select:none;-webkit-tap-highlight-color:transparent}
@@ -77,16 +78,19 @@ svg.bungkus:focus:not(:focus-visible){outline:none}
 svg.karangan{width:min(100%,360px);margin:0 auto;stroke:none;overflow:visible;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .karangan:focus:not(:focus-visible){outline:none}
 .batang{stroke:#3f6b3a;stroke-width:5;stroke-dasharray:1}
-.rangkaian{transform-origin:180px 450px}
-.tangkai{transform-origin:180px 315px}
-.kartu{transform-origin:188px 344px}
-.kartu text{font:400 25px 'Great Vibes','Dancing Script',cursive}
+.rangkaian{transform-origin:180px 500px}
+.tangkai{transform-origin:190px 320px}
+.kartu{transform-origin:331px 222px}
+.kartu text{font:400 22px 'Great Vibes','Dancing Script',cursive}
+.kartu .ucapan{font-size:19px}
+.kartu .nama{font-size:19px}
 .hidup .tangkai{animation:ayun 2.6s ease-in-out infinite;--a:2deg;--y:-2px}
-.hidup .kartu{animation:ayun 1.8s ease-in-out infinite;--a:6deg;--y:0px}
+.hidup .kartu{animation:ayun 1.8s ease-in-out infinite;--a:2.5deg;--y:0px}
 @keyframes ayun{0%,100%{transform:none}25%{transform:rotate(var(--a)) translateY(var(--y))}75%{transform:rotate(calc(var(--a) * -1)) translateY(var(--y))}}
 </style>
 </head>
 <body>
+<canvas id="salju" aria-hidden="true"></canvas>
 <main>
 <section>
   <h1>2026 <i>Wrapped</i></h1>
@@ -246,30 +250,44 @@ svg.karangan{width:min(100%,360px);margin:0 auto;stroke:none;overflow:visible;cu
   </button>
 </section>
 <section class="buket">
-  <svg class="karangan" viewBox="0 0 360 500" role="button" tabindex="0" aria-label="Buket tulip merah dengan kartu: Merry Christmas. - Jeremy. Ketuk untuk menumbuhkan lagi">
+  <svg class="karangan" viewBox="0 0 360 590" role="button" tabindex="0" aria-label="Buket tulip merah dengan kartu: Merry Christmas. - Jeremy. Ketuk untuk menumbuhkan lagi">
     <g class="rangkaian">
-      <g stroke="#e3bd9b" stroke-width="2.5" stroke-linejoin="round">
-        <path d="M40 38L272 34L292 150L196 300L96 262L50 170Z" fill="#c99a74" fill-opacity=".7"/>
-        <path d="M24 114L66 86L198 298L150 332Z" fill="#bd8a63" fill-opacity=".8"/>
-        <path d="M302 102L338 130L254 312L198 296Z" fill="#b98760" fill-opacity=".8"/>
-        <path d="M30 58L72 30L200 300L150 328Z" fill="#b07c55" fill-opacity=".8"/>
-        <path d="M20 166L60 134L198 296L150 334Z" fill="#a87350" fill-opacity=".85"/>
-        <path d="M296 52L330 72L246 300L190 292Z" fill="#a87350" fill-opacity=".78"/>
-        <path d="M306 152L342 192L262 322L206 300Z" fill="#bd8a63" fill-opacity=".82"/>
+      <!-- kertas belakang -->
+      <g fill="#ead3b4" stroke="#a87350" stroke-width="2.5" stroke-linejoin="round">
+        <path d="M44 196Q62 142 90 102L155 39Q192 48 222 62L277 101Q312 126 338 160Q340 200 328 236L200 300L62 270L17 228Q24 208 44 196Z"/>
       </g>
       <g class="ladang"></g>
-      <path d="M94 250Q122 236 140 266Q158 248 180 274Q198 244 222 260Q240 228 272 242Q260 268 286 282Q266 316 232 320Q204 336 178 320Q142 334 118 310Q90 300 94 250Z" fill="#eef1ef" stroke="#c6cdc8" stroke-width="2.5"/>
-      <path d="M140 266Q146 294 178 320M222 260Q212 292 232 320M270 262Q250 276 244 300" fill="none" stroke="#c6cdc8" stroke-width="2.5"/>
-      <path d="M118 308Q176 336 240 308L224 344L264 452Q224 440 198 462L150 450Q124 460 96 440L138 344Z" fill="#b07c55" stroke="#e3bd9b" stroke-width="2.5" stroke-linejoin="round"/>
-      <g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M180 340C140 350 118 402 132 418C150 428 164 368 180 340C196 372 230 412 244 394C250 374 214 340 180 340ZM176 342Q162 404 126 462M184 342Q182 398 166 446" stroke="#d6cdb0" stroke-width="12"/><path d="M180 340C140 350 118 402 132 418C150 428 164 368 180 340C196 372 230 412 244 394C250 374 214 340 180 340ZM176 342Q162 404 126 462M184 342Q182 398 166 446" stroke="#f8f2df" stroke-width="8"/></g>
-      <ellipse cx="180" cy="340" rx="15" ry="10" fill="#f8f2df" stroke="#d6cdb0" stroke-width="2.5"/>
+      <g stroke="#a87350" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+        <!-- ujung bawah kertas -->
+        <path d="M197 352L128 463L140 466L136 480Q172 492 214 494L216 503Q252 500 276 478L272 468L299 440L228 352Z" fill="#f3e1c8"/>
+        <path d="M194 372Q176 425 158 468M202 376Q196 432 192 482M216 374Q228 430 232 484M226 372Q248 420 272 452" fill="none" stroke-width="1.5" opacity=".6"/>
+        <!-- lipatan kiri -->
+        <path d="M44 196Q22 208 17 228Q38 254 72 258Q132 276 196 268L150 330L64 294Q30 286 24 262Q18 244 17 228" fill="#f3e1c8"/>
+        <path d="M17 228Q50 250 88 248Q150 244 212 272L170 320Q90 300 40 270Q18 252 17 228Z" fill="#fbf0de"/>
+        <!-- lipatan kanan -->
+        <path d="M338 163Q300 186 262 212Q226 232 200 262L150 320L200 355L232 352Q300 320 322 256Q338 214 338 163Z" fill="#f6e6d0"/>
+        <path d="M322 186Q290 236 232 290L196 340M312 232Q282 270 236 314" fill="none" stroke-width="1.8"/>
+        <!-- lipatan depan -->
+        <path d="M60 292Q88 278 120 282Q160 290 196 272Q214 300 232 352L212 362L196 354Q156 358 112 346Q82 326 60 292Z" fill="#fbf0de"/>
+        <path d="M112 300Q156 328 196 350M140 292Q176 312 204 346M188 288Q206 318 214 348M246 300Q230 328 220 350" fill="none" stroke-width="1.5" opacity=".65"/>
+      </g>
+      <!-- pita -->
+      <g fill="#d6a97f" stroke="#8a5a3a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M204 368C196 420 204 500 166 570L188 556L198 576C236 508 214 430 220 370Z"/>
+        <path d="M218 368C246 420 262 480 320 512L316 490L339 488C280 456 266 400 230 362Z"/>
+        <path fill-rule="evenodd" d="M208 354C176 356 122 382 101 404C90 426 104 444 130 438C166 430 190 388 214 370ZM196 366C166 372 126 392 115 410C108 424 118 430 134 424C158 416 176 386 196 366Z"/>
+        <path fill-rule="evenodd" d="M216 354C250 336 320 330 340 352C356 376 346 408 316 408C278 408 240 376 214 370ZM232 358C258 348 310 344 326 360C336 374 330 390 312 390C286 390 254 370 232 358Z"/>
+        <path d="M200 350Q214 342 225 352Q230 366 218 374Q204 376 199 366Z" fill="#c4916a"/>
+      </g>
+      <!-- kartu ucapan, terikat di sisi kanan buket -->
       <g class="kartu">
-        <g transform="translate(-14 0) rotate(4 274 450)">
-          <rect x="188" y="412" width="170" height="76" rx="8" fill="#fbeedd" stroke="#a87350" stroke-width="2"/>
-          <circle cx="201" cy="423" r="4" fill="#5a3424"/>
-          <g fill="#6e0f27" text-anchor="middle" font-family="'Great Vibes','Dancing Script',cursive"><text x="275" y="447">Merry Christmas.</text><text x="290" y="475">- Jeremy</text></g>
+        <path d="M331 222Q352 238 340 264M331 222Q326 244 340 264" stroke="#a87350" stroke-width="2" fill="none"/>
+        <g transform="rotate(4 340 264)">
+          <rect x="206" y="252" width="148" height="66" rx="8" fill="#f6e6d0" stroke="#a87350" stroke-width="2"/>
+          <circle cx="340" cy="264" r="4" fill="#5a3424"/>
+          <g fill="#5a3424"><text class="ucapan" x="214" y="286">Merry Christmas.</text><text class="nama" x="215" y="308">- Jeremy</text></g>
         </g>
-        <path d="M188 344Q214 380 200 420" stroke="#f0cfae" stroke-width="2" fill="none"/>
+        <circle cx="331" cy="222" r="4.5" fill="#c4916a" stroke="#8a5a3a" stroke-width="2"/>
       </g>
     </g>
   </svg>
@@ -366,12 +384,17 @@ mbox.addEventListener('click',()=>{
 <script>
 {
 const buket=document.querySelector('.buket'),gbr=buket.querySelector('.karangan'),ladang=buket.querySelector('.ladang');
-const tulip='<path d="M-3-31C22-30 26 4 0 27C-26 4-22-30-3-31Z" fill="#8f0f1c"/><g stroke="#ff6b78" stroke-width="1.8" stroke-linejoin="round"><path class="l1" d="M2 29C-31 27-35-2-26-25C-14-34 3-26 8-2C10 14 8 23 2 29Z" fill="#d11f30"/><path class="l2" d="M-2 29C31 27 35-2 26-25C14-34-3-26-8-2C-10 14-8 23-2 29Z" fill="#e0283a"/></g>';
-ladang.innerHTML=[-48,-26,-4,22,46].map((a,i)=>'<g transform="translate(180 306) rotate('+a+')"><path class="daun" d="M0 0C-22-40-12-100 8-140C22-90 20-40 0 0Z" fill="'+(i%2?'#33521f':'#56742d')+'"/></g>').join('');
+const tulip='<g stroke="#5e0a14" stroke-width="1.8" stroke-linejoin="round"><path d="M0-36C14-28 20-8 14 16L-14 16C-20-8-14-28 0-36Z" fill="#8f0f1c"/><path class="l1" d="M3 29C-20 30-29 12-27-6C-26-18-22-27-16-32C-2-22 12-2 12 12C12 22 9 27 3 29Z" fill="#c4182a"/><path class="l2" d="M-4 29C20 32 29 14 27-5C26-18 22-27 16-32C2-24-14-4-14 11C-14 22-10 27-4 29Z" fill="#e0283a"/></g>';
+const hijau=['#5f7d32','#44662a'];
+/* daun: [x ujung, y ujung] */
+ladang.innerHTML=[[66,86],[149,50],[218,44],[316,80],[38,190],[308,170],[112,120],[262,110]].map(([x,y],i)=>{
+  const a=Math.atan2(x-190,300-y)*180/Math.PI,L=Math.round(Math.hypot(x-190,300-y));
+  return '<g transform="translate(190 300) rotate('+a.toFixed(1)+')"><path class="daun" d="M0 0C-20 '+(-.35*L)+' -16 '+(-.75*L)+' 0 '+(-L)+'C16 '+(-.75*L)+' 20 '+(-.35*L)+' 0 0ZM0 0V'+(-.8*L)+'" fill="'+hijau[i%2]+'" stroke="#28461f" stroke-width="1.5"/></g>';
+}).join('');
 const daun=[...ladang.querySelectorAll('.daun')];
 /* posisi tulip: [x, y, miring] */
-const bunga=[[140,118,-8],[206,104,6],[264,150,28],[96,176,-28],[158,176,-4],[222,186,8]].map(([x,y,miring],i)=>{
-  ladang.insertAdjacentHTML('beforeend','<g class="tangkai" style="animation-delay:'+i*.17+'s"><path class="batang" pathLength="1" d="M180 315Q'+(180+(x-180)*.2)+' '+(y+340)/2+' '+x+' '+(y+22)+'"/><g class="kepala">'+tulip+'</g></g>');
+const bunga=[[120,118,-20],[180,101,-2],[244,101,14],[60,156,-36],[303,139,34],[112,190,-24],[248,170,22],[180,180,0]].map(([x,y,miring],i)=>{
+  ladang.insertAdjacentHTML('beforeend','<g class="tangkai" style="animation-delay:'+i*.17+'s"><path class="batang" pathLength="1" d="M190 320Q'+(190+(x-190)*.3)+' '+(y+300)/2+' '+x+' '+(y+22)+'"/><g class="kepala">'+tulip+'</g></g>');
   const g=ladang.lastChild,q=c=>g.querySelector('.'+c),batang=q('batang');
   return {i,miring,batang,panjang:batang.getTotalLength(),kepala:q('kepala'),l1:q('l1'),l2:q('l2')};
 });
@@ -392,7 +415,7 @@ function langkah(t){
   mulai=mulai||t;
   const d=(t-mulai)/1000;
   gambar(d);
-  if(d<4)raf=requestAnimationFrame(langkah);else buket.classList.add('hidup');
+  if(d<4.5)raf=requestAnimationFrame(langkah);else buket.classList.add('hidup');
 }
 function tumbuh(){
   cancelAnimationFrame(raf);
@@ -405,6 +428,25 @@ new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();tumbuh()
 gbr.addEventListener('click',tumbuh);
 gbr.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tumbuh()}});
 }
+</script>
+<script>
+(()=>{const c=document.getElementById('salju'),x=c.getContext('2d');let w,h,d;const f=[];
+function ukur(){d=Math.min(window.devicePixelRatio||1,2);w=innerWidth;h=innerHeight;c.width=w*d;c.height=h*d;x.setTransform(d,0,0,d,0,0)}
+ukur();addEventListener('resize',ukur);
+const baru=a=>({x:Math.random()*w,y:a?Math.random()*h:-10,r:Math.random()*2.6+.8,v:Math.random()*.7+.3,s:Math.random()*6.28,k:Math.random()*.02+.005});
+for(let i=0;i<80;i++)f.push(baru(true));
+const diam=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function lukis(){
+  x.clearRect(0,0,w,h);x.fillStyle='#fff4e0';
+  for(const p of f){
+    x.globalAlpha=Math.min(.95,.3+p.r/3.5);
+    x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);x.fill();
+    if(!diam){p.y+=p.v*(.6+p.r/3);p.s+=p.k;p.x+=Math.sin(p.s)*.5;if(p.y>h+10)Object.assign(p,baru(false),{x:Math.random()*w});}
+  }
+  if(!diam)requestAnimationFrame(lukis);
+}
+lukis();
+})();
 </script>
 </body>
 </html>
