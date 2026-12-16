@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Your 2026 Wrapped</title>
+<title>2026 Wrapped</title>
 <link rel="stylesheet" href="late.css">
 <style>
 html,body{height:auto;overflow-x:hidden;overflow-y:auto}
@@ -27,7 +27,11 @@ h1{animation:naik 2.4s ease-in-out infinite}
 .play{width:62px;height:62px;border-radius:50%;background:#f0cfae;display:flex;align-items:center;justify-content:center}
 .play::after{content:"";border-left:20px solid #170a05;border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:6px}
 .note{background:#f0cfae;color:#24120b;border-radius:30px;padding:14px 18px;text-align:center;font-weight:bold;line-height:1.4}
-.coklat{display:flex;justify-content:center;padding:50px 0}
+.coklat{display:flex;justify-content:center;padding:30px 0 10px}
+svg.bungkus{width:min(100%,300px);cursor:pointer;stroke:none;touch-action:manipulation;user-select:none;-webkit-tap-highlight-color:transparent}
+svg.bungkus:focus:not(:focus-visible){outline:none}
+.p{transition:opacity .25s}.p.eaten{opacity:0}
+.judul{margin:8px 0 0;text-align:center;font-size:22px;font-weight:bold;color:#f0cfae}
 @keyframes goyang{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg) translateY(-8px)}}
 @keyframes naik{50%{transform:translateY(-8px)}}
 @keyframes detak{0%,100%{transform:scale(1) rotate(-6deg)}30%{transform:scale(1.18) rotate(4deg)}}
@@ -67,16 +71,24 @@ h1{animation:naik 2.4s ease-in-out infinite}
 <section>
   <div class="note">Now, there&rsquo;s one more thing waiting for you&hellip;</div>
   <div class="coklat">
-    <button class="chocolate-button" aria-label="Cokelat">
-      <span class="bar"><span class="text"></span></span>
-    </button>
+    <svg class="bungkus" viewBox="0 0 240 370" role="button" tabindex="0" aria-label="Cokelat, ketuk untuk memakan">
+      <g class="p"><rect x="34" y="18" width="54" height="54" rx="7" fill="#7b4327" stroke="#2e1408" stroke-width="4"/><rect x="44" y="28" width="34" height="34" rx="4" fill="#94542f"/></g><g class="p"><rect x="92" y="18" width="54" height="54" rx="7" fill="#7b4327" stroke="#2e1408" stroke-width="4"/><rect x="102" y="28" width="34" height="34" rx="4" fill="#94542f"/></g><g class="p"><rect x="150" y="18" width="54" height="54" rx="7" fill="#7b4327" stroke="#2e1408" stroke-width="4"/><rect x="160" y="28" width="34" height="34" rx="4" fill="#94542f"/></g><g class="p"><rect x="34" y="76" width="54" height="54" rx="7" fill="#7b4327" stroke="#2e1408" stroke-width="4"/><rect x="44" y="86" width="34" height="34" rx="4" fill="#94542f"/></g><g class="p"><rect x="92" y="76" width="54" height="54" rx="7" fill="#7b4327" stroke="#2e1408" stroke-width="4"/><rect x="102" y="86" width="34" height="34" rx="4" fill="#94542f"/></g><g class="p"><rect x="150" y="76" width="54" height="54" rx="7" fill="#7b4327" stroke="#2e1408" stroke-width="4"/><rect x="160" y="86" width="34" height="34" rx="4" fill="#94542f"/></g><g class="p"><rect x="34" y="134" width="54" height="54" rx="7" fill="#7b4327" stroke="#2e1408" stroke-width="4"/><rect x="44" y="144" width="34" height="34" rx="4" fill="#94542f"/></g><g class="p"><rect x="92" y="134" width="54" height="54" rx="7" fill="#7b4327" stroke="#2e1408" stroke-width="4"/><rect x="102" y="144" width="34" height="34" rx="4" fill="#94542f"/></g><g class="p"><rect x="150" y="134" width="54" height="54" rx="7" fill="#7b4327" stroke="#2e1408" stroke-width="4"/><rect x="160" y="144" width="34" height="34" rx="4" fill="#94542f"/></g><g class="p"><rect x="34" y="192" width="54" height="54" rx="7" fill="#7b4327" stroke="#2e1408" stroke-width="4"/><rect x="44" y="202" width="34" height="34" rx="4" fill="#94542f"/></g><g class="p"><rect x="92" y="192" width="54" height="54" rx="7" fill="#7b4327" stroke="#2e1408" stroke-width="4"/><rect x="102" y="202" width="34" height="34" rx="4" fill="#94542f"/></g><g class="p"><rect x="150" y="192" width="54" height="54" rx="7" fill="#7b4327" stroke="#2e1408" stroke-width="4"/><rect x="160" y="202" width="34" height="34" rx="4" fill="#94542f"/></g>
+      <path d="M24 250l26 18 22-22 26 24 24-20 24 22 26-26 20 20 24-16v60H24z" fill="#ffc94d" stroke="#2e1408" stroke-width="5"/>
+      <path d="M26 290h188v64q0 10-10 10H36q-10 0-10-10z" fill="#b83a2e" stroke="#2e1408" stroke-width="5"/>
+      <path d="M46 314h148M70 338h100" stroke="#ffc94d" stroke-width="6"/>
+    </svg>
   </div>
+  <p class="judul">Chocolate for sweetest girl</p>
 </section>
 </main>
 <script>
-const c=document.querySelector('.chocolate-button');let bitten=false;
-c.addEventListener('mousedown',e=>{c.style.setProperty('--x',e.offsetX);c.style.setProperty('--y',e.offsetY)});
-c.addEventListener('click',()=>{bitten=!bitten;bitten?c.focus():c.blur()});
+const bar=document.querySelector('.bungkus'),p=[...bar.querySelectorAll('.p')];let n=0;
+function makan(){
+  if(n<p.length)p[n++].classList.add('eaten');
+  else{n=0;p.forEach(x=>x.classList.remove('eaten'));}
+}
+bar.addEventListener('click',makan);
+bar.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();makan()}});
 </script>
 </body>
 </html>
