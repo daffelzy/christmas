@@ -35,16 +35,28 @@ svg.bungkus:focus:not(:focus-visible){outline:none}
 @keyframes goyang{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg) translateY(-8px)}}
 @keyframes naik{50%{transform:translateY(-8px)}}
 @keyframes detak{0%,100%{transform:scale(1) rotate(-6deg)}30%{transform:scale(1.18) rotate(4deg)}}
+.kado{position:relative;height:420px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.box{background:none;border:0;padding:0;cursor:pointer;width:210px;z-index:1;-webkit-tap-highlight-color:transparent}
+.box svg{width:100%;stroke:none;overflow:visible}
+.box{animation:naik 1.8s ease-in-out infinite}
+.tutup{transition:transform .6s ease;transform-origin:30px 89px}
+.open .box{animation:none}
+.open .tutup{transform:translateY(-38px) rotate(-18deg)}
+.love-text{position:absolute;top:70px;left:0;right:0;margin:0;text-align:center;font:italic bold 48px Georgia,serif;color:#f0cfae;opacity:0;transform:translateY(110px) scale(.3);transition:.8s ease .25s}
+.open .love-text{opacity:1;transform:none}
+.hati{position:absolute;inset:0;opacity:0;transition:opacity .8s;pointer-events:none}
+.open .hati{opacity:1}
+.hati .h{position:absolute;stroke:none;fill:#a87350;animation:detak 1.4s ease-in-out infinite}
 </style>
 </head>
 <body>
 <main>
 <section>
-  <h1>Your 2026 <i>Wrapped</i></h1>
+  <h1>2026 <i>Wrapped</i></h1>
   <svg class="hp" viewBox="0 0 120 110"><path d="M20 70V55a40 40 0 0 1 80 0v15" stroke-width="9"/><rect x="10" y="60" width="26" height="42" rx="13" fill="#f0cfae"/><rect x="84" y="60" width="26" height="42" rx="13" fill="#f0cfae"/></svg>
 </section>
 <section>
-  <h2>&#9835; Our Most Played Song</h2>
+  <h2>&#9835; Most Played Song</h2>
   <p class="big">Perfect<br>&mdash; Ed Sheeran</p>
   <p class="sub">This song is about you.</p>
   <div class="line"><b></b></div>
@@ -73,12 +85,22 @@ svg.bungkus:focus:not(:focus-visible){outline:none}
   <div class="coklat">
     <svg class="bungkus" viewBox="0 0 240 370" role="button" tabindex="0" aria-label="Cokelat, ketuk untuk memakan">
       <g class="p"><rect x="34" y="18" width="54" height="54" rx="7" fill="#7b4327" stroke="#2e1408" stroke-width="4"/><rect x="44" y="28" width="34" height="34" rx="4" fill="#94542f"/></g><g class="p"><rect x="92" y="18" width="54" height="54" rx="7" fill="#7b4327" stroke="#2e1408" stroke-width="4"/><rect x="102" y="28" width="34" height="34" rx="4" fill="#94542f"/></g><g class="p"><rect x="150" y="18" width="54" height="54" rx="7" fill="#7b4327" stroke="#2e1408" stroke-width="4"/><rect x="160" y="28" width="34" height="34" rx="4" fill="#94542f"/></g><g class="p"><rect x="34" y="76" width="54" height="54" rx="7" fill="#7b4327" stroke="#2e1408" stroke-width="4"/><rect x="44" y="86" width="34" height="34" rx="4" fill="#94542f"/></g><g class="p"><rect x="92" y="76" width="54" height="54" rx="7" fill="#7b4327" stroke="#2e1408" stroke-width="4"/><rect x="102" y="86" width="34" height="34" rx="4" fill="#94542f"/></g><g class="p"><rect x="150" y="76" width="54" height="54" rx="7" fill="#7b4327" stroke="#2e1408" stroke-width="4"/><rect x="160" y="86" width="34" height="34" rx="4" fill="#94542f"/></g><g class="p"><rect x="34" y="134" width="54" height="54" rx="7" fill="#7b4327" stroke="#2e1408" stroke-width="4"/><rect x="44" y="144" width="34" height="34" rx="4" fill="#94542f"/></g><g class="p"><rect x="92" y="134" width="54" height="54" rx="7" fill="#7b4327" stroke="#2e1408" stroke-width="4"/><rect x="102" y="144" width="34" height="34" rx="4" fill="#94542f"/></g><g class="p"><rect x="150" y="134" width="54" height="54" rx="7" fill="#7b4327" stroke="#2e1408" stroke-width="4"/><rect x="160" y="144" width="34" height="34" rx="4" fill="#94542f"/></g><g class="p"><rect x="34" y="192" width="54" height="54" rx="7" fill="#7b4327" stroke="#2e1408" stroke-width="4"/><rect x="44" y="202" width="34" height="34" rx="4" fill="#94542f"/></g><g class="p"><rect x="92" y="192" width="54" height="54" rx="7" fill="#7b4327" stroke="#2e1408" stroke-width="4"/><rect x="102" y="202" width="34" height="34" rx="4" fill="#94542f"/></g><g class="p"><rect x="150" y="192" width="54" height="54" rx="7" fill="#7b4327" stroke="#2e1408" stroke-width="4"/><rect x="160" y="202" width="34" height="34" rx="4" fill="#94542f"/></g>
-      <path d="M24 250l26 18 22-22 26 24 24-20 24 22 26-26 20 20 24-16v60H24z" fill="#ffc94d" stroke="#2e1408" stroke-width="5"/>
-      <path d="M26 290h188v64q0 10-10 10H36q-10 0-10-10z" fill="#b83a2e" stroke="#2e1408" stroke-width="5"/>
-      <path d="M46 314h148M70 338h100" stroke="#ffc94d" stroke-width="6"/>
+      <path d="M24 250l26 18 22-22 26 24 24-20 24 22 26-26 20 20 24-16v60H24z" fill="#f0cfae" stroke="#2e1408" stroke-width="5"/>
+      <path d="M26 290h188v64q0 10-10 10H36q-10 0-10-10z" fill="#a87350" stroke="#2e1408" stroke-width="5"/>
+      <path d="M46 314h148M70 338h100" stroke="#f0cfae" stroke-width="6"/>
     </svg>
   </div>
   <p class="judul">Chocolate for sweetest girl</p>
+</section>
+<section class="kado">
+  <div class="hati"><svg class="h" viewBox="0 0 100 90" style="left:5%;top:8%;width:30px;animation-delay:0.0s"><path d="M50 82C-20 40 20-12 50 24C80-12 120 40 50 82z"/></svg><svg class="h" viewBox="0 0 100 90" style="left:72%;top:5%;width:22px;animation-delay:0.2s"><path d="M50 82C-20 40 20-12 50 24C80-12 120 40 50 82z"/></svg><svg class="h" viewBox="0 0 100 90" style="left:40%;top:2%;width:16px;animation-delay:0.4s"><path d="M50 82C-20 40 20-12 50 24C80-12 120 40 50 82z"/></svg><svg class="h" viewBox="0 0 100 90" style="left:8%;top:70%;width:20px;animation-delay:0.6s"><path d="M50 82C-20 40 20-12 50 24C80-12 120 40 50 82z"/></svg><svg class="h" viewBox="0 0 100 90" style="left:78%;top:68%;width:32px;animation-delay:0.8s"><path d="M50 82C-20 40 20-12 50 24C80-12 120 40 50 82z"/></svg><svg class="h" viewBox="0 0 100 90" style="left:20%;top:40%;width:14px;animation-delay:1.0s"><path d="M50 82C-20 40 20-12 50 24C80-12 120 40 50 82z"/></svg><svg class="h" viewBox="0 0 100 90" style="left:84%;top:36%;width:18px;animation-delay:1.2s"><path d="M50 82C-20 40 20-12 50 24C80-12 120 40 50 82z"/></svg><svg class="h" viewBox="0 0 100 90" style="left:48%;top:82%;width:24px;animation-delay:1.4s"><path d="M50 82C-20 40 20-12 50 24C80-12 120 40 50 82z"/></svg><svg class="h" viewBox="0 0 100 90" style="left:28%;top:14%;width:18px;animation-delay:1.6s"><path d="M50 82C-20 40 20-12 50 24C80-12 120 40 50 82z"/></svg><svg class="h" viewBox="0 0 100 90" style="left:64%;top:22%;width:14px;animation-delay:1.8s"><path d="M50 82C-20 40 20-12 50 24C80-12 120 40 50 82z"/></svg></div>
+  <p class="love-text">I love you</p>
+  <button class="box" aria-label="Buka kado" aria-expanded="false">
+    <svg viewBox="0 0 200 200">
+      <g class="tutup"><path d="M100 55C60 5 30 45 100 55C170 45 140 5 100 55z" stroke="#f0cfae" stroke-width="8" fill="none"/><rect x="22" y="55" width="156" height="34" rx="6" fill="#a87350"/><rect x="88" y="55" width="24" height="34" fill="#f0cfae"/></g>
+      <rect x="34" y="92" width="132" height="94" rx="6" fill="#7b4327"/><rect x="88" y="92" width="24" height="94" fill="#f0cfae"/>
+    </svg>
+  </button>
 </section>
 </main>
 <script>
@@ -89,6 +111,8 @@ function makan(){
 }
 bar.addEventListener('click',makan);
 bar.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();makan()}});
+const kado=document.querySelector('.kado'),box=kado.querySelector('.box');
+box.addEventListener('click',()=>box.setAttribute('aria-expanded',kado.classList.toggle('open')));
 </script>
 </body>
 </html>
